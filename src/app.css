@@ -1,0 +1,53 @@
+@theme {
+  /* Default theme variables - overridden by theme store */
+  --widget-bg: #1a1a2e;
+  --widget-surface: #16213e;
+  --widget-border: #0f3460;
+  --widget-text: #eaeaea;
+  --widget-text-muted: #a0a0b0;
+  --widget-accent: #e94560;
+  --widget-accent-hover: #ff6b8a;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-lyrics: 'Inter', system-ui, sans-serif;
+
+  --widget-radius: 12px;
+  --widget-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --widget-opacity: 0.95;
+  --widget-blur: 20px;
+}
+
+/* Custom utility classes as regular CSS (replaces @utility for Tailwind 4 compatibility) */
+.bg-widget-bg { background-color: var(--widget-bg); }
+.bg-widget-surface { background-color: var(--widget-surface); }
+.border-widget-border { border-color: var(--widget-border); }
+.text-widget-text { color: var(--widget-text); }
+.text-widget-text-muted { color: var(--widget-text-muted); }
+.text-widget-accent { color: var(--widget-accent); }
+.bg-widget-accent { background-color: var(--widget-accent); }
+.bg-widget-accent\/10 { background-color: color-mix(in srgb, var(--widget-accent) 10%, transparent); }
+.bg-widget-accent\/20 { background-color: color-mix(in srgb, var(--widget-accent) 20%, transparent); }
+.bg-widget-accent\/30 { background-color: color-mix(in srgb, var(--widget-accent) 30%, transparent); }
+.bg-widget-accent\/5 { background-color: color-mix(in srgb, var(--widget-accent) 5%, transparent); }
+.bg-widget-accent\/50 { background-color: color-mix(in srgb, var(--widget-accent) 50%, transparent); }
+.accent-widget-accent { accent-color: var(--widget-accent); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+.font-lyrics { font-family: var(--font-lyrics); }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  /* Override with saved theme on app init */
+}

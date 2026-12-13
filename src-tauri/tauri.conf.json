@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lyrics Widget",
+  "version": "0.1.0",
+  "identifier": "com.lyrics-widget.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "widget",
+        "title": "Lyrics Widget",
+        "width": 400,
+        "height": 300,
+        "minWidth": 280,
+        "minHeight": 120,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "visible": false,
+        "skipTaskbar": true,
+        "focus": false
+      },
+      {
+        "label": "settings",
+        "title": "Lyrics Widget - Settings",
+        "width": 520,
+        "height": 600,
+        "minWidth": 480,
+        "minHeight": 500,
+        "resizable": true,
+        "decorations": true,
+        "transparent": false,
+        "alwaysOnTop": false,
+        "visible": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "../icons/icon.png",
+      "../icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    }
+  },
+  "plugins": {
+    "store": null,
+    "window-state": null,
+    "global-shortcut": null,
+    "notification": null,
+    "dialog": null,
+    "shell": null,
+    "http": null,
+    "fs": null,
+    "process": null,
+    "updater": {
+      "pubkey": "",
+      "endpoints": [],
+      "dialog": false
+    },
+    "positioner": null,
+    "clipboard": null
+  }
+}

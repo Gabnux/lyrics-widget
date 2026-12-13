@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*.rs",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/gabnux/Documentos/GabCode/src-tauri && cargo fmt --check 2>&1 | head -20"
+          },
+          {
+            "type": "command",
+            "command": "cd /home/gabnux/Documentos/GabCode/src-tauri && cargo clippy --quiet 2>&1 | head -30"
+          }
+        ]
+      },
+      {
+        "matcher": "*.{ts,svelte,js,json,css}",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/gabnux/Documentos/GabCode && npx prettier --check \"$FILE\" 2>&1 | head -20"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".env*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '⚠️  Blocked: .env files should not be edited directly. Use environment variables or tauri.conf.json.' && exit 1"
+          }
+        ]
+      },
+      {
+        "matcher": "Cargo.lock",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '⚠️  Blocked: Cargo.lock is managed by cargo. Run cargo build instead.' && exit 1"
+          }
+        ]
+      },
+      {
+        "matcher": "package-lock.json",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '⚠️  Blocked: package-lock.json is managed by npm. Run npm install instead.' && exit 1"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cargo build:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run tauri:build:*)",
+      "Bash(npx prettier:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

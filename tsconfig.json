@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "$lib": ["./src/lib"],
+      "$components": ["./src/lib/components"],
+      "$stores": ["./src/lib/stores"],
+      "$types": ["./src/lib/types"],
+      "$utils": ["./src/lib/utils"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.svelte", "svelte.config.js"],
+  "exclude": ["node_modules", "src-tauri"]
+}
